@@ -1,0 +1,57 @@
+========== NETWORK INTERFACES ==========
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp0s3           UP             08:00:27:54:f1:cf <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-c662f46ac80e  UP             d6:61:31:88:cf:bb <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-1c994093c890  UP             9e:4c:b6:e6:73:f5 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-37e41b32140a  UP             ca:89:a6:e4:bc:d3 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+br-7dac6a3c0a7b  DOWN           f2:cd:e6:cb:18:3a <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+docker0          DOWN           fe:06:f7:65:5b:d4 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+veth4a4e056@if2  UP             de:83:a8:0d:39:d7 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+vethabe3f65@if2  UP             6e:80:8d:7b:83:a3 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth7c5944b@if2  UP             46:8b:8d:3c:12:3f <BROADCAST,MULTICAST,UP,LOWER_UP> 
+
+========== IP ADDRESSES ==========
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             192.168.1.102/24 fe80::a00:27ff:fe54:f1cf/64 
+br-c662f46ac80e  UP             172.18.0.1/16 fe80::d461:31ff:fe88:cfbb/64 
+br-1c994093c890  UP             172.19.0.1/16 fc00:f853:ccd:e793::1/64 fe80::9c4c:b6ff:fee6:73f5/64 
+br-37e41b32140a  UP             172.21.0.1/16 fe80::c889:a6ff:fee4:bcd3/64 
+br-7dac6a3c0a7b  DOWN           172.20.0.1/16 
+docker0          DOWN           172.17.0.1/16 
+veth4a4e056@if2  UP             fe80::dc83:a8ff:fe0d:39d7/64 
+vethabe3f65@if2  UP             fe80::6c80:8dff:fe7b:83a3/64 
+veth7c5944b@if2  UP             fe80::448b:8dff:fe3c:123f/64 
+
+========== ROUTING TABLE ==========
+default via 192.168.1.1 dev enp0s3 proto dhcp src 192.168.1.102 metric 100 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.18.0.0/16 dev br-c662f46ac80e proto kernel scope link src 172.18.0.1 
+172.19.0.0/16 dev br-1c994093c890 proto kernel scope link src 172.19.0.1 
+172.20.0.0/16 dev br-7dac6a3c0a7b proto kernel scope link src 172.20.0.1 linkdown 
+172.21.0.0/16 dev br-37e41b32140a proto kernel scope link src 172.21.0.1 
+192.168.1.0/24 dev enp0s3 proto kernel scope link src 192.168.1.102 metric 100 
+
+========== DNS CONFIGURATION ==========
+# This is /run/systemd/resolve/stub-resolv.conf managed by man:systemd-resolved(8).
+# Do not edit.
+#
+# This file might be symlinked as /etc/resolv.conf. If you're looking at
+# /etc/resolv.conf and seeing this text, you have followed the symlink.
+#
+# This is a dynamic resolv.conf file for connecting local clients to the
+# internal DNS stub resolver of systemd-resolved. This file lists all
+# configured search domains.
+#
+# Run "resolvectl status" to see details about the uplink DNS servers
+# currently in use.
+#
+# Third party programs should typically not access this file directly, but only
+# through the symlink at /etc/resolv.conf. To manage man:resolv.conf(5) in a
+# different way, replace this symlink by a static file or a different symlink.
+#
+# See man:systemd-resolved.service(8) for details about the supported modes of
+# operation for /etc/resolv.conf.
+
+nameserver 127.0.0.53
+options edns0 trust-ad
+search .
